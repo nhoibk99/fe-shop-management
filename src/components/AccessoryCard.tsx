@@ -7,7 +7,7 @@ interface AccessoryCardProps {
   price: number
   image: string
   badge?: string
-  labelVariant?: 'new' | 'old' | 'sale' | 'featured' | 'default'
+  labelVariant?: 'new' | 'used' | 'sale' | 'featured' | 'default'
 }
 
 const AccessoryCard = ({ id, name, price, image, badge, labelVariant = 'default' }: AccessoryCardProps) => {

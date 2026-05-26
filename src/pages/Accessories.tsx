@@ -13,7 +13,7 @@ const Accessories = () => {
   }, [dispatch])
 
   const accessories = products.filter(product => 
-    product.categoryName && ['Headphones', 'Chargers', 'Cases', 'Smartwatches', 'Earbuds', 'Power Banks', 'Screen Protectors'].includes(product.categoryName)
+    product.category?.name && ['Headphones', 'Chargers', 'Cases', 'Smartwatches', 'Earbuds', 'Power Banks', 'Screen Protectors'].includes(product.category.name)
   )
 
   return (

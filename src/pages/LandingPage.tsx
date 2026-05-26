@@ -187,7 +187,7 @@ const LandingPage = () => {
                     className="w-full h-64 object-cover"
                   />
                   <Label 
-                    variant={product.tag === 'NEW' ? 'new' : product.tag === 'USED' ? 'old' : 'default'}
+                    variant={product.tag === 'NEW' ? 'new' : product.tag === 'USED' ? 'used' : 'default'}
                     className="absolute top-4 right-4"
                   >
                     {product.tag}

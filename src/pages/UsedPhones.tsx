@@ -154,7 +154,7 @@ const UsedPhones = () => {
                       image={product.imageUrl}
                       specs={product.specs}
                       specifications={product.specifications}
-                      label={product.label}
+                      label={product.label as 'new' | 'used' | 'sale' | 'featured' | undefined}
                       labelText={product.labelText}
                     />
                   ))}

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import { RootState } from '../store/store'
+import { AppDispatch, RootState } from '../store/store'
 import { logout } from '../store/slices/authSlice'
 import { searchProducts } from '../store/slices/productSlice'
 
@@ -20,7 +20,7 @@ const Header = ({ activePage }: HeaderProps) => {
   const cartDropdownRef = useRef<HTMLDivElement>(null)
   const userDropdownRef = useRef<HTMLDivElement>(null)
   
-  const dispatch = useDispatch()
+  const dispatch = useDispatch<AppDispatch>()
   const { isAuthenticated, user } = useSelector((state: RootState) => state.auth)
   const { items } = useSelector((state: RootState) => state.cart)
   const navigate = useNavigate()
