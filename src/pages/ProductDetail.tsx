@@ -165,13 +165,13 @@ const ProductDetail = () => {
   }
 
   const handleBuyNow = (quantity: number) => {
-    // Add item to cart first
+    if (!product) return
     dispatch(addToCart({
       id: product.id,
       name: product.name,
-      price: product.discountedPrice,
+      price: product.price,
       quantity: quantity,
-      image: product.images[0]
+      image: product.images?.[0] || product.imageUrl || ''
     }))
     
     // Then redirect to checkout
@@ -256,7 +256,7 @@ const ProductDetail = () => {
           <TabbedInfo
             specifications={product.specifications || {}}
             description={product.description || ''}
-            reviews={product.reviews || []}
+            reviews={(product.reviews || []).map(r => ({ id: r.id, author: r.authorName, rating: r.rating, comment: r.comment, date: r.createdAt }))}
             warranty={product.warrantyAndReturnPolicy || ''}
           />
         </div>
